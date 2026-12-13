@@ -30,11 +30,23 @@ and `npm install` in the client (also fetches Pyodide into `public/pyodide/`).
 
 ## Last state
 
-- 2026-12-13: **published.** This repo re-created as public with a clean history (only the noreply author
-  identity); the client moved from a private backup repo to the public fork and was rebased onto upstream 0.9.0;
-  README rewritten (status, both repos, thanks to the OpenScan team); CI for `pytest` and the client sync check;
-  open work filed as issues. Upstream OpenScan3-Client turned out to have no licence file – only our additions there
-  are GPL-3.0 (client `README.md`).
+- 2026-12-13 **published** (no code changes, no tests on a scanner or in a browser):
+  - This repo re-created as public with a clean history (only the noreply author identity, `1d9be98`, `7f5088e`).
+    The client moved from a private backup repo to the public fork `DeRGiPsKoPf/OpenScan3-Client_RemoteStacking`
+    (default branch `feature/stacking-tab`), rebased onto upstream 0.9.0 (`4c3f923`); the only conflict was the nav
+    entry next to upstream's new "Scan Wizard". Build, ESLint on our paths and types checked, no browser run yet (#1).
+  - READMEs rewritten in both repos: status, how to check both out side by side, thanks to the OpenScan team,
+    "not actively developed, anyone may continue". The fork's README repeats the step table from this README with
+    links to the issues (client `1e782ff`).
+  - **CI, green in both:** here `.github/workflows/tests.yml` – `pytest` on Python 3.11 and 3.13 plus
+    `sync_client_python.py --check` against the fork; in the fork `.github/workflows/stacking.yml` – ESLint on our
+    paths and `npm run build`, including the Pyodide fetch with SHA-256 check (couldn't be run in the cloud session
+    for lack of network access to jsdelivr, so CI is the first proof it still works).
+  - Open work filed as issues **#1–#10** (below).
+  - **Licence:** upstream OpenScan3-Client has no licence file; the old "GPL-3.0 matching OpenScan3-Client" claims
+    were wrong and are corrected. GPL-3.0 here follows OpenScan3; in the fork only our additions are GPL-3.0.
+  - `npm run build` does not run ESLint (it passed with upstream 0.9.0's 3 lint errors); docs corrected.
+  - HANDOFF/CLAUDE.md/AGENTS.md of both repos without machine-specific notes.
 - 2026-10-19 **Step 4** – here `9fc7c5f`, client `f1623c0` after the rebase (details in its `HANDOFF.md`):
   - Pyodide 314.0.7 (OpenCV 4.11, numpy) runs everything `os3stack` needs, `findTransformECC` included.
   - **Reference pinned to `opencv-python-headless==4.11.0.86`** (`python/pyproject.toml`): OpenCV 5.0 merged 11–13 %
@@ -58,34 +70,39 @@ and `npm install` in the client (also fetches Pyodide into `public/pyodide/`).
 
 **Without a scanner** (next session):
 
-1. Memory and speed at full size: build synthetic brackets at 16 MP × 12 steps from the test photos (upscaled), run
+1. Memory and speed at full size (#3): build synthetic brackets at 16 MP × 12 steps from the test photos (upscaled), run
    them through the Pyodide backend in the browser. If WebAssembly memory gets tight (the reference pre-warps every
    step, ~1.3 GB, limit 4 GB): merge with one aligned image at a time, like OS3 itself – same result for untiled.
-2. Defuse the `.mjs` risk before the Pi test: serve the build locally with wrong MIME types to see what breaks, check
+2. Defuse the `.mjs` risk before the Pi test (#2): serve the build locally with wrong MIME types to see what breaks, check
    which types Raspberry Pi OS's nginx `mime.types` knows, and build the fallback via Pyodide's classic `pyodide.js`
    if needed.
-   Also run the client once in a browser on the rebased 0.9.0 base (only build, lint and types were checked).
+   Also run the client once in a browser on the rebased 0.9.0 base (#1; only build, lint and types were checked).
 3. `os3stack`: option to calibrate from the first N positions (`leading`), so the `leading` vs. `spread` measurement
-   runs as soon as `testscan3` is downloaded.
-4. Prepare the upstream PR: keep or drop the demo data, PR branch without the fork-only files (`CLAUDE.md`,
+   can run as soon as a 100-position scan is downloaded (#6).
+4. Prepare the upstream PR (#10): keep or drop the demo data, PR branch without the fork-only files (`CLAUDE.md`,
    `HANDOFF.md`, `README.md`, `.github/workflows/stacking.yml`), check upstream `develop` and rebase, draft the PR text (incl. why `package.json`, `.gitignore` and one ESLint line are touched).
-5. Step 5 (WebGPU): can be built and checked against Pyodide with local photos; the biggest item, start after 1–4.
+5. Step 5 (WebGPU, #8): can be built and checked against Pyodide with local photos; the biggest item, start after 1–4.
 
 **Needs the scanner:**
 
-1. Step 4 on the Pi: deploy the client build (or `npm run build` + copy) and check that nginx serves
+1. Step 4 on the Pi (#2): deploy the client build (or `npm run build` + copy) and check that nginx serves
    `/pyodide/v314.0.7/pyodide.mjs` as JavaScript and `.wasm` as `application/wasm` (`curl -I`); then a live run.
-2. Memory at the real size: 16 MP × 12 steps (the reference pre-warps every step, ~1.3 GB in WebAssembly; limit 4 GB).
-3. Compare with OS3's own output: let OS3 stack a test scan, download it, `os3stack compare` (with
+2. Memory at the real size (#3): 16 MP × 12 steps (the reference pre-warps every step, ~1.3 GB in WebAssembly; limit 4 GB).
+3. Compare with OS3's own output (#4): let OS3 stack a test scan, download it, `os3stack compare` (with
    `os3stack stack --calibration <OS3's calibration_scanXX.json>` to separate merge from calibration). Read the Pi's
    OpenCV version: `python3 -c "import cv2; print(cv2.__version__)"`.
-4. Download `testscan3` (100 positions): confirm Step 1, measure `leading` vs. `spread` (decides the pre-scan;
-   `os3stack` needs a small option to calibrate from the first 3 positions).
-5. Two-stage deletion on a throwaway scan: set `DELETION_ENABLED = true` in the client's `store.ts` locally (don't
+4. A real 100-position scan: confirm Step 1, measure `leading` vs. `spread` (decides the pre-scan;
+   `os3stack` needs a small option to calibrate from the first 3 positions; #6).
+5. Two-stage deletion on a throwaway scan (#5): set `DELETION_ENABLED = true` in the client's `store.ts` locally (don't
    commit until tested); live and finished; deleting while OS3 still captures must not lose `scan.photos` entries.
-6. Step 4a: ask the maintainers where `openscan3-system-config` lives and whether they want HTTPS by default.
+6. Step 4a (#7): ask the maintainers where `openscan3-system-config` lives and whether they want HTTPS by default.
 
 ## Known problems
+
+- Clones made before 2026-12-13 don't fit anymore: this repo was re-created (same content, rewritten history) and the
+  client branch was rebased. Clone both again, or point the client's `origin` at the fork and reset
+  `feature/stacking-tab` to `origin/feature/stacking-tab`.
+- The step table lives in two READMEs (here and in the fork); update both when a step changes.
 
 - Not verified against OS3's own stacked output yet (item 3); "same quality" is expected, not proven.
 - OS3 v0.9 sends tasks over `/ws/tasks` without `run_args`; the client matches the scan task by `scan.task_id` instead.
@@ -104,5 +121,6 @@ and `npm install` in the client (also fetches Pyodide into `public/pyodide/`).
 | If the Pi's nginx serves `.mjs` wrongly | load Pyodide's classic `pyodide.js` instead · ask for an nginx MIME entry (`openscan3-system-config`) | decide after the Pi check |
 | HTTPS-by-default on the Pi | as planned in Step 4a · maintainers prefer to do it themselves (then an issue) | ask maintainers before Step 4a |
 | Upstream PR target branch | `develop` (our base) · `main` | confirm with maintainers before the PR |
+| Licence of the client contribution | upstream has no licence file; our additions are GPL-3.0 | clarify with the OpenScan maintainers before the PR (#10) |
 | Port-aware API URL PR (`app/src/stores/apiConfig.ts`) | separate upstream PR · developer mode only | open, prerequisite for Step 6 |
 | Overlap `AGENTS.md` / `ROADMAP.md` / `CLAUDE.md` / `HANDOFF.md` | keep all four · merge `AGENTS.md` into `CLAUDE.md` | open |
