@@ -48,9 +48,9 @@ and `npm install` in the client (also fetches Pyodide into `public/pyodide/`).
   - `npm run build` does not run ESLint (it passed with upstream 0.9.0's 3 lint errors); docs corrected.
   - HANDOFF/CLAUDE.md/AGENTS.md of both repos without machine-specific notes.
   - **Guides for Windows beginners in the fork:** `TESTING.md` (run the app on the PC, sample photos via
-    `testing/make-test-scan.mjs`, optional comparison with `os3stack`) and `PI-INSTALL.md` (install on the scanner's Pi
-    from a `.deb` the fork's CI now builds and checks for the Pyodide engine; artifact
-    `openscan3-client-with-stacking-tab`). A dev-server smoke test on 0.9.0 passed with "Simulate (dev)"; the real
+    `testing/make-test-scan.mjs`, optional comparison with `os3stack`). The fork's CI now also builds a `.deb` for the
+    scanner's Pi and checks it for the Pyodide engine (artifact `openscan3-client-with-stacking-tab`); its install
+    guide `PI-INSTALL.md` is on hold until tried on a Pi (client HANDOFF says how to restore it). A dev-server smoke test on 0.9.0 passed with "Simulate (dev)"; the real
     Pyodide backend in a browser on 0.9.0 (#1) and the Pi guide on a real Pi are still unchecked. The maintainer reports
     an earlier run on a Raspberry Pi 3 with OS3 (details not recorded).
 - 2026-10-19 **Step 4** – here `9fc7c5f`, client `f1623c0` after the rebase (details in its `HANDOFF.md`):
