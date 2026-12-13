@@ -91,9 +91,11 @@ os3-stacking-client/           sibling folder: OpenScan3-Client clone with the S
 - `os3-stacking-client` is a plain clone of the upstream `OpenScan3-Client`,
   checked out next to this repo (not inside it, not a submodule). Our work
   lives on branch `feature/stacking-tab`, rebased regularly onto upstream.
-  Remotes: `origin` = the private `DeRGiPsKoPf/os3-stacking-client` (a plain
-  clone sets this up), `upstream` = `OpenScan-org/OpenScan3-Client` (add it
-  once, push URL disabled). A public fork is created only for the upstream PR.
+  Remotes: `origin` = the public fork
+  `DeRGiPsKoPf/OpenScan3-Client_RemoteStacking` (clone it into a folder named
+  `os3-stacking-client`), `upstream` = `OpenScan-org/OpenScan3-Client` (add it
+  once, push URL disabled). The fork's `README.md`, `CLAUDE.md`, `HANDOFF.md`
+  and `.github/workflows/stacking.yml` stay out of an upstream PR.
 - Client code goes to `app/src/stacking/`, `app/src/pages/StackingPage.vue`,
   `app/src/components/stacking/`. Touch points in existing client code stay
   minimal: one route in `app/src/router/routes.ts`, one nav entry in
@@ -162,8 +164,9 @@ See [ROADMAP.md](ROADMAP.md) for full detail per step. Summary of what
   (HTTPS or localhost). The client dev server on localhost qualifies.
 - Client development needs Node 22 (`package.json` requires `^22 || ^20`, so
   not the current LTS 24): `cd ../os3-stacking-client/app`, `npm install`, then `npm run dev`
-  (localhost) or `npm run build`. The build runs ESLint as a gate; the client
-  does not type-check `.vue` files, and upstream already has `tsc` errors of
-  its own — check only that none come from `src/stacking` or our pages.
+  (localhost) or `npm run build`. The build does not run ESLint, the client
+  does not type-check `.vue` files, and upstream already has `tsc` errors and
+  (since 0.9.0) ESLint errors of its own — lint our paths and check only that
+  no type errors come from `src/stacking` or our pages.
 - Known upstream bug: `FocusStacker.calibrate()` doesn't set
   `self.transforms` — pass matrices explicitly to `stack()`.

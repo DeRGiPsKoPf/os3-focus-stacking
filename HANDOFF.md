@@ -1,40 +1,41 @@
 # Handoff – current state of work
 
-**Updated:** 2026-10-19 (end of session) · branch `main`, in sync with `origin/main` (public) · session on the laptop,
-no scanner at hand
+**Updated:** 2026-12-13 · branch `main` of the public repo `DeRGiPsKoPf/os3-focus-stacking`
+
+Development is not actively ongoing; anyone may continue. Open work is also tracked as GitHub issues.
 
 ## Current goal
 
 **Step 4 – Pyodide, real stacking in the browser** (see `ROADMAP.md`): built and tested on real photos from a local
-folder; everything left needs the scanner. Step 3a is done except trying two-stage deletion on the scanner; the
+folder; everything left needs a scanner. Step 3a is done except trying two-stage deletion on a scanner; the
 calibration pre-scan is deferred. Then Step 4a (HTTPS on the Pi).
 
 ## Where the work lives
 
 | What | Where | State |
 |---|---|---|
-| This repo | GitHub `DeRGiPsKoPf/os3-focus-stacking`, `main` | up to date |
-| Client work | own repo `DeRGiPsKoPf/os3-stacking-client` (private), branch `feature/stacking-tab`, checked out next to this repo as `%USERPROFILE%\Projects\os3-stacking-client` | in sync with GitHub; its own `HANDOFF.md` tracks the client state |
-| Base of the client branch | upstream `develop` at `d4da05e` (release 0.8.0) | unchanged upstream (checked 2026-10-18) |
-| Test scanner | `http://openscan.local` (HTTP only, API v0.9) | projects `testscan1`, `testscan2` (10 pos.), `testscan3` (100 pos.), all 4 focus steps |
-| Test photos (not in git, **laptop only**) | `stack example/` (ignored), see its `SOURCES.txt` | 3 real brackets as one-position OS3 scans in `stack example/os3/<project>/scan01`, reference results in `stacked/` |
+| This repo | GitHub `DeRGiPsKoPf/os3-focus-stacking`, `main` | public since 2026-12-13 (re-created with a clean history) |
+| Client work | public fork `DeRGiPsKoPf/OpenScan3-Client_RemoteStacking`, branch `feature/stacking-tab` (its default), checked out next to this repo as `os3-stacking-client` | rebased onto upstream 0.9.0 on 2026-12-13; its own `HANDOFF.md` tracks the client state |
+| Base of the client branch | upstream `develop` at `4c3f923` (release 0.9.0) | was 0.8.0 `d4da05e` until 2026-12-13 |
+| Test scanner | any OpenScan3 on the LAN (default host `openscan.local`, HTTP only, API v0.9) | earlier live tests used scans of 10 and 100 positions with 4 focus steps |
+| Test photos | not in git; `stack example/` is ignored for them | see below |
 
-On another PC the test photos are missing (deliberately not in git). The souvenir bracket (`DSC08953…61_big.jpg`) is
-only on the maintainer's machines; the two circuit-board brackets come from
-`github.com/PetteriAimonen/focus-stack`, `examples/depthmap` (10 photos) and `examples/pcb` (7, MIT licence). Copy
-each bracket to `stack example/os3/<name>/scan01/scan01_000_fsSS.jpg` (SS = 00, 01, … in file order) and run
-`os3stack stack` on it for the reference results.
+**Test photos.** Two public brackets come from `github.com/PetteriAimonen/focus-stack` (MIT licence),
+`examples/depthmap` (10 photos) and `examples/pcb` (7). Copy each bracket to
+`stack example/os3/<name>/scan01/scan01_000_fsSS.jpg` (SS = 00, 01, … in file order) and run `os3stack stack` on it
+for the reference results. The Step 1–4 numbers below also used a third, non-public bracket (4 photos, 1037×1555).
 
-Desktop: `python/.venv` exists (still OpenCV 5.0 there – run `pip install -e ".[dev]"` once to get the 4.11 pin), Node
-22.23.2, `npm install` done in the client (run it again: it now also fetches Pyodide); dev server entry `client-dev` in
-`%USERPROFILE%\Projects\.claude\launch.json`.
-**Laptop:** both repos current; `python/.venv` with OpenCV 4.11.0.86 (`pytest` 55 passed); client `npm install` done,
-`public/pyodide/` fetched. Start Claude sessions in `%USERPROFILE%\Projects` so `client-dev` is found (sessions in this
-repo need a temporary `.claude/launch.json` with `--prefix ../os3-stacking-client/app`).
+**Setup.** `python/.venv` with `pip install -e ".[dev]"` (OpenCV pinned to 4.11.0.86; `pytest`: 55 passed); Node 22
+and `npm install` in the client (also fetches Pyodide into `public/pyodide/`).
 
 ## Last state
 
-- 2026-10-19 **Step 4** – here `9fc7c5f`, client `4891dd8` (details in its `HANDOFF.md`):
+- 2026-12-13: **published.** This repo re-created as public with a clean history (only the noreply author
+  identity); the client moved from a private backup repo to the public fork and was rebased onto upstream 0.9.0;
+  README rewritten (status, both repos, thanks to the OpenScan team); CI for `pytest` and the client sync check;
+  open work filed as issues. Upstream OpenScan3-Client turned out to have no licence file – only our additions there
+  are GPL-3.0 (client `README.md`).
+- 2026-10-19 **Step 4** – here `9fc7c5f`, client `f1623c0` after the rebase (details in its `HANDOFF.md`):
   - Pyodide 314.0.7 (OpenCV 4.11, numpy) runs everything `os3stack` needs, `findTransformECC` included.
   - **Reference pinned to `opencv-python-headless==4.11.0.86`** (`python/pyproject.toml`): OpenCV 5.0 merged 11–13 %
     of pixels differently from 4.11 on identical input; native 4.11 vs. Pyodide ≤ 0.012 %.
@@ -49,7 +50,7 @@ repo need a temporary `.claude/launch.json` with `--prefix ../os3-stacking-clien
   - Spec §3.1/§7/§8 (sync, bundling, browser JPEG, calibration tolerance 0.05 px, end-to-end mean only), `ROADMAP.md`
     Step 4 status, `CHANGELOG.md`, `CLAUDE.md` (stack, architecture, decisions).
 - 2026-10-19 `7ec805b`: **calibration pre-scan deferred**; full reasoning in `ROADMAP.md` "Open decisions".
-- 2026-10-18: **two-stage deletion** (client `56a00d8`, spec §5.4 `originalsDeletedAt` here `ad1e16e`); firmware
+- 2026-10-18: **two-stage deletion** (client `1b9c8dd` after the rebase, spec §5.4 `originalsDeletedAt` here `ad1e16e`); firmware
   read: OS3's delete removes file, metadata and `scan.photos` entry; scan resume goes by `current_step`.
 - Earlier: Step 3a live stacking, run file + resume, local Source (see `ROADMAP.md`).
 
@@ -63,10 +64,11 @@ repo need a temporary `.claude/launch.json` with `--prefix ../os3-stacking-clien
 2. Defuse the `.mjs` risk before the Pi test: serve the build locally with wrong MIME types to see what breaks, check
    which types Raspberry Pi OS's nginx `mime.types` knows, and build the fallback via Pyodide's classic `pyodide.js`
    if needed.
+   Also run the client once in a browser on the rebased 0.9.0 base (only build, lint and types were checked).
 3. `os3stack`: option to calibrate from the first N positions (`leading`), so the `leading` vs. `spread` measurement
    runs as soon as `testscan3` is downloaded.
-4. Prepare the upstream PR: keep or drop the demo data, PR branch without `CLAUDE.md`/`HANDOFF.md`, check upstream
-   `develop` and rebase, draft the PR text (incl. why `package.json`, `.gitignore` and one ESLint line are touched).
+4. Prepare the upstream PR: keep or drop the demo data, PR branch without the fork-only files (`CLAUDE.md`,
+   `HANDOFF.md`, `README.md`, `.github/workflows/stacking.yml`), check upstream `develop` and rebase, draft the PR text (incl. why `package.json`, `.gitignore` and one ESLint line are touched).
 5. Step 5 (WebGPU): can be built and checked against Pyodide with local photos; the biggest item, start after 1–4.
 
 **Needs the scanner:**
@@ -79,8 +81,8 @@ repo need a temporary `.claude/launch.json` with `--prefix ../os3-stacking-clien
    OpenCV version: `python3 -c "import cv2; print(cv2.__version__)"`.
 4. Download `testscan3` (100 positions): confirm Step 1, measure `leading` vs. `spread` (decides the pre-scan;
    `os3stack` needs a small option to calibrate from the first 3 positions).
-5. Two-stage deletion on a throwaway scan: set `DELETION_ENABLED = true` in the client's `store.ts` locally (don't commit
-   until tested); live and finished; deleting while OS3 still captures must not lose `scan.photos` entries.
+5. Two-stage deletion on a throwaway scan: set `DELETION_ENABLED = true` in the client's `store.ts` locally (don't
+   commit until tested); live and finished; deleting while OS3 still captures must not lose `scan.photos` entries.
 6. Step 4a: ask the maintainers where `openscan3-system-config` lives and whether they want HTTPS by default.
 
 ## Known problems
@@ -90,8 +92,7 @@ repo need a temporary `.claude/launch.json` with `--prefix ../os3-stacking-clien
   Upstream's own `taskUtils` (`getScanIdentifier`) has the same blind spot – possibly worth an upstream issue.
 - Folder dialog (`showDirectoryPicker`) needs Chrome/Edge or Brave with `brave://flags/#file-system-access-api`, and a
   secure context (`localhost` or HTTPS) – not the dev server's network URL, not the Pi's HTTP page.
-- GitHub may keep the pre-rewrite commits (2026-10-14) reachable by old hash for a while; only GitHub Support can purge them.
-- `tools/check_upstream.py` fails with "not a git repository" if its default `%TEMP%` cache survives without `.git`;
+- `tools/check_upstream.py` fails with "not a git repository" if its default cache in the temp folder survives without `.git`;
   pass `--cache <empty dir>`.
 - `docs/spec/helper-http-api.md` and spec §2/§6 still describe the superseded cross-origin pairing; rewrite at Step 6.
 

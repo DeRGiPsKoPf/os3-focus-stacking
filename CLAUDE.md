@@ -6,6 +6,8 @@ Compute interface (normative): `docs/spec/compute-interface.md`.
 
 ## Project overview
 
+Development is not actively ongoing; the repos are public so anyone may continue.
+
 Moves OpenScan3's focus stacking off the Raspberry Pi and into the browser tab that watches the scan: each turntable
 position's focus bracket is stacked as soon as it is captured, so only the last position is left when the scan ends.
 Delivered as an additive "Stacking" tab in `OpenScan3-Client` (Vue SPA), aimed at an upstream PR; the `OpenScan3`
@@ -15,13 +17,14 @@ firmware stays untouched. Audience: OpenScan3 users; maintainer is DeRGiPsKoPf.
 
 - **Python ≥ 3.11** reference implementation `os3stack` (`python/`): numpy, opencv-python-headless **pinned to
   4.11.0.86** (the version the client's Pyodide ships); pytest.
-- **Client work** (Step 3+): Vue 3 + Quasar + Pinia + TypeScript in its own repository
-  `DeRGiPsKoPf/os3-stacking-client` (private), checked out **next to** this one as `../os3-stacking-client`, branch
-  `feature/stacking-tab` based on upstream `OpenScan3-Client` `develop`. Needs **Node 22**. It has its own
-  `CLAUDE.md`/`HANDOFF.md` for client-specific details.
+- **Client work** (Step 3+): Vue 3 + Quasar + Pinia + TypeScript in its own repository, the public fork
+  `DeRGiPsKoPf/OpenScan3-Client_RemoteStacking`, checked out **next to** this one as `../os3-stacking-client`, branch
+  `feature/stacking-tab` (the fork's default) based on upstream `OpenScan3-Client` `develop`. Needs **Node 22**. It
+  has its own `CLAUDE.md`/`HANDOFF.md` for client-specific details.
 - Compute paths: Pyodide 314.0.7 in a Web Worker (Step 4, built; bundled with the client), planned: WebGPU (Step 5),
   a local Python helper (Step 6).
-- License GPL-3.0 (matches OpenScan3 and OpenScan3-Client).
+- License GPL-3.0, like OpenScan3 (whose `stacking.py` `os3stack` ports). OpenScan3-Client has no licence file;
+  in the fork only our additions are GPL-3.0.
 
 ## Architecture
 
@@ -79,7 +82,7 @@ os3stack stack <scan-dir> [--tile-width W --tile-height H --tile-overlap O] [--c
 os3stack compare <image-a> <image-b>
 python tools/sync_client_python.py        # after every change to python/src/os3stack; --check only compares
 # client (Step 3+, needs ../os3-stacking-client and Node 22)
-cd ../os3-stacking-client/app && npm install && npm run dev     # or: npm run build (runs ESLint as a gate)
+cd ../os3-stacking-client/app && npm install && npm run dev     # or: npm run build (doesn't run ESLint: lint our paths)
 ```
 
 No linter configured for `python/`. If `pip` fails with `SSLEOFError`, see `python/README.md`.

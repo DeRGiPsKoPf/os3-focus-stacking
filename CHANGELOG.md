@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- CI (`.github/workflows/tests.yml`): `pytest` on Python 3.11 and 3.13, and
+  `tools/sync_client_python.py --check` against the client fork.
 - Compute interface specification (interface version 1): normative document,
   TypeScript types and helper HTTP API in `docs/spec/`.
 - `tools/check_upstream.py` with `tools/upstream-baseline.json` to report
@@ -55,6 +57,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Published (2026-12-13): this repository re-created as public with a clean
+  history; the client moved from a private backup repository to the public
+  fork `DeRGiPsKoPf/OpenScan3-Client_RemoteStacking`, rebased onto upstream
+  OpenScan3-Client 0.9.0. README rewritten (status, both repositories,
+  thanks to the OpenScan team, contributing); HANDOFF without
+  machine-specific notes.
+- Licence statements corrected: GPL-3.0 follows OpenScan3; upstream
+  OpenScan3-Client has no licence file, so in the fork only our additions
+  are GPL-3.0.
 - `python/`: OpenCV pinned to `opencv-python-headless==4.11.0.86`, the
   version Pyodide 314.0.7 ships (was `>=4.9`, which installed 5.0).
 - Calibration pre-scan (`calibration-scan` policy) deferred out of Step 3a:
